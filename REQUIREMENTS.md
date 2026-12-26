@@ -36,15 +36,14 @@ One tool, for the owner's own use, to run all of his projects from one place. He
 - Everything in the app and the repo is in English: screen text, documentation, code comments and agent summaries.
 - Agents are added one at a time, each working before the next.
 
-## Owner's feedback on the first screen: must be redesigned
+## Design of the screens
 
-He tried the demo and did not like the design. In his words, everything feels crowded, and it is confusing what happens where. Not yet decided: colours and layout. Show him a new design before building it out.
+The owner found the first version crowded and confusing. He approved a new design on 2026-12-26, and it is built. Details: `docs/superpowers/specs/2026-12-26-dashboard-redesign-design.md`.
 
-Suggestions, not yet agreed with him:
-
-- Show one thing at a time: projects, then one project, then one task.
-- Give each task one clear next step. Keep the diff, activity and command box hidden until asked for.
-- Use plain, simple labels.
+- Colours: green and apricot. Apricot means "this needs you" and is not used for anything else.
+- The dashboard leads with work that needs a decision. Folder tabs switch between projects.
+- A task page shows one decision at a time. Changes, activity and the start command stay closed until opened.
+- Show him a mockup before any other large change to the look.
 
 ## Rules that must not break
 
@@ -58,7 +57,9 @@ Suggestions, not yet agreed with him:
 
 Tested with sample repos and a stand-in for Claude Code on Linux: task to review, asking for changes, preview start and stop, approve, push, token limit and continue, stop, discard, merge conflict, uncommitted changes, parallel limit, blocked push, blocked outside requests.
 
-Not tested: the real Claude Code, Windows, macOS, a real project. There are no automated tests in the repo.
+Tested again on Windows on 2026-12-26 with the new screens, sample repos and a stand-in for Claude Code: setup, task to review, changes, preview, asking for changes, approve, push, discard, failure, token limit, stop, and the queue.
+
+Not tested: the real Claude Code, macOS, a real project. There are no automated tests in the repo.
 
 ## Known gaps
 
@@ -69,7 +70,6 @@ Not tested: the real Claude Code, Windows, macOS, a real project. There are no a
 ## Suggested next steps
 
 1. Run one small real task with the real Claude Code.
-2. Redesign the screen and get the owner's approval.
-3. Add the tester agent, so that it checks the developer's work before review.
-4. Add the manager agent and the discussion between agents.
-5. Add the designer, UI/UX checker and manual tester.
+2. Add the tester agent, so that it checks the developer's work before review.
+3. Add the manager agent and the discussion between agents.
+4. Add the designer, UI/UX checker and manual tester.
