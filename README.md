@@ -1,45 +1,45 @@
 # Agent Desk
 
-Saare repos ek dashboard me. Developer agent alag branch pe kaam karta hai, aur aapke approval ke bina kuch merge ya push nahi hota.
+All your repos in one dashboard. A developer agent works on a separate branch, and nothing is merged or pushed without your approval.
 
-## Pehli baar setup
+## First-time setup
 
-1. Node.js 20.9+ aur Git install hone chahiye.
-2. Claude Code install karke apne Pro account se login karein:
+1. Install Node.js 20.9 or newer, and Git.
+2. Install Claude Code and log in with your Pro account:
 
    ```
    npm install -g @anthropic-ai/claude-code
    claude
    ```
 
-3. Is folder me:
+3. In this folder:
 
    ```
    npm install
    npm run dev
    ```
 
-4. Browser me http://127.0.0.1:4700 kholein aur wo folder likhein jisme aapke repos hain.
+4. Open http://127.0.0.1:4700 in your browser and enter the folder that contains your repos.
 
-## Kaam kaise hota hai
+## How it works
 
-1. Project chunein, kaam likhein, **Start task**.
-2. Agent us repo ki current branch se nayi branch banata hai, `~/.agent-desk/worktrees` me ek alag copy pe. Aapka folder nahi chhuta. Jo changes aapne commit nahi kiye, wo agent ko nahi dikhenge.
-3. **See changes** se code dekhein, **Run on local** se project chala kar dekhein.
-   Preview `.env` files copy karta hai, isliye wo wahi database use karega jo aapke `.env` me hai. Live database ho to dhyan rakhein.
-4. Pasand aaya to **Approve and merge** (sirf aapke computer pe). Nahi to **Send back** ya **Discard**.
-5. **Push to origin** alag button hai aur dobara poochta hai. Us branch ke saare local commits push hote hain.
+1. Choose a project, describe the work, and press **Start task**.
+2. The agent creates a new branch from the repo's current branch, in a separate copy under `~/.agent-desk/worktrees`. Your own folder is not touched. The agent cannot see changes you have not committed.
+3. Use **See changes** to read the code and **Run on local** to run the project.
+   The preview copies your `.env` files, so it uses whatever database is set there. Be careful if that is a live database.
+4. If you like it, press **Approve and merge** (this only merges on your computer). If not, use **Send back** or **Discard**.
+5. **Push to origin** is a separate button and asks again. It pushes all local commits on that branch.
 
 ## Token limit
 
-Har task ki limit (default 150,000) cross hone par agent ruk jata hai aur aapse poochta hai. Ginti me input, cache write aur output hai; cache read nahi, isliye Pro plan ka usage isse alag dikhega.
+When a task passes its limit (150,000 by default), the agent stops and asks you. The count includes input, cache writes and output, but not cache reads, so your plan's own usage will look different.
 
 ## Files
 
-- `lib/roles.js`: agents aur unki allowed commands. Naya agent yahin judega.
-- `lib/core.js`: repos, tasks, token limit, preview, merge.
-- `~/.agent-desk/state.json`: settings aur tasks.
+- `lib/roles.js`: the agents and the commands they may run. Add new agents here.
+- `lib/core.js`: repos, tasks, token limit, preview and merge.
+- `~/.agent-desk/state.json`: settings and tasks.
 
 ## Requirements
 
-Poori requirement, ab tak ka kaam aur agle steps: `REQUIREMENTS.md`. Claude Code ise `CLAUDE.md` ke zariye apne aap padhta hai.
+The full requirements, the work done so far and the next steps are in `REQUIREMENTS.md`. Claude Code reads it automatically through `CLAUDE.md`.

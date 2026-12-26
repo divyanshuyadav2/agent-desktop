@@ -33,6 +33,7 @@ One tool, for the owner's own use, to run all of his projects from one place. He
 - Agents run through Claude Code with his Claude Pro login, not a paid API key. Pro limits are small, so keep to 2 or 3 agents at once.
 - The token manager is plain code, not an AI agent, so that it uses no tokens itself.
 - The dashboard is Next.js.
+- Everything in the app and the repo is in English: screen text, documentation, code comments and agent summaries.
 - Agents are added one at a time, each working before the next.
 
 ## Owner's feedback on the first screen: must be redesigned
@@ -43,7 +44,7 @@ Suggestions, not yet agreed with him:
 
 - Show one thing at a time: projects, then one project, then one task.
 - Give each task one clear next step. Keep the diff, activity and command box hidden until asked for.
-- Use plain labels, possibly in Hindi or Hinglish.
+- Use plain, simple labels.
 
 ## Rules that must not break
 
